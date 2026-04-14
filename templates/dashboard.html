@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard | CodeGuide</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+    :root {
+        /* Soft Nordic Palette - Eye-Friendly Light Mode */
+        --primary: #6366f1;       
+        --primary-dark: #4f46e5;
+        --secondary: #94a3b8;     
+        --bg-main: #f1f5f9;       /* Soft Blue-Grey (much smoother than white) */
+        --card-bg: #ffffff;       
+        --glass: rgba(255, 255, 255, 0.8);
+        --text-main: #334155;     /* Slate grey text (easier to read than black) */
+        --border-color: #e2e8f0;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        overflow-x: hidden;
+    }
+
+    /* Sidebar - Clean & Light */
+    .sidebar {
+        height: 100vh;
+        background: #ffffff; 
+        border-right: 1px solid var(--border-color);
+        position: fixed;
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .nav-link {
+        color: var(--secondary);
+        font-weight: 500;
+        padding: 12px 20px;
+        border-radius: 12px;
+        margin: 8px 15px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link:hover {
+        background: #f8fafc;
+        transform: translateX(5px);
+        color: var(--primary);
+    }
+
+    .nav-link.active {
+        background: var(--primary);
+        color: white !important;
+        box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Main Content Spacing */
+    .main-content {
+        margin-left: 16.666667%;
+        padding: 40px;
+    }
+
+    /* Premium Glassmorphism Cards */
+    .glass-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: 24px;
+        box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Search Bar - Clean & Soft */
+    .search-bar {
+        border: 1px solid var(--border-color);
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 12px 20px;
+        transition: all 0.3s ease;
+    }
+
+    .search-bar:focus {
+        background: #ffffff;
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+
+    /* Professional Gradient Buttons */
+    .btn-grad {
+        background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+        color: white !important;
+        border: none;
+        border-radius: 14px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-grad:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Table Adjustments */
+    .table thead th {
+        background: transparent;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        color: var(--secondary);
+        border-bottom: 2px solid #f1f5f9;
+    }
+
+    .form-select {
+        background-color: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    .chart-container {
+        height: 350px;
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar { width: 100%; height: auto; position: relative; }
+        .main-content { margin-left: 0; padding: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-2 d-none d-md-block sidebar">
+            <div class="px-4 py-4 mb-4">
+                <h4 class="fw-bold text-primary" style="letter-spacing: -1px;">CODEGUIDE.</h4>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link active" href="/dashboard">📊 Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/find_matches">🤝 Matches</a></li>
+                <li class="nav-item mt-4"><p class="px-4 small text-uppercase text-muted fw-bold">Account</p></li>
+                <li class="nav-item"><a class="nav-link" href="/edit_profile">⚙️ Profile</a></li>
+                <li class="nav-item"><a class="nav-link text-danger" href="/logout">🚪 Sign Out</a></li>
+            </ul>
+        </nav>
+
+        <main class="col-md-10 main-content">
+            <div class="d-flex justify-content-between align-items-center mb-5" data-aos="fade-down">
+                <div>
+                    <h1 class="fw-bold tracking-tight">Welcome back, {{ name }}! 👋</h1>
+                    <p class="text-secondary">Your daily summary of progress and market demand.</p>
+                </div>
+                <a href="/find_matches" class="btn btn-grad shadow">Find a Mentor</a>
+            </div>
+
+            <div class="glass-card p-4 mb-5" data-aos="zoom-in" data-aos-delay="100">
+                <form action="/search" method="GET" class="d-flex gap-3">
+                    <input type="text" name="query" class="form-control search-bar" placeholder="Search experts in 'React', 'FastAPI', 'AWS'...">
+                    <button class="btn btn-grad px-5">Search</button>
+                </form>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="glass-card p-4 mb-4" data-aos="fade-right" data-aos-delay="200">
+                        <h5 class="fw-bold text-indigo-600 mb-3">🎯 Target Skills</h5>
+                        <p class="small text-muted mb-4">What do you want to learn next?</p>
+                        
+                        <select class="form-select mb-3 category-filter rounded-4" data-target="learnSelect">
+                            <option value="">Select Category</option>
+                            <option value="Basics">Fundamentals</option>
+                            <option value="Frontend">Frontend Dev</option>
+                            <option value="Backend">Backend Dev</option>
+                            <option value="Python">Python Stack</option>
+                            <option value="Data Science">Data & AI</option>
+                            <option value="Mobile">Mobile Apps</option>
+                        </select>
+
+                        <form action="/add_skill" method="POST">
+                            <input type="hidden" name="rating" value="1.0">
+                            <select name="lang_id" id="learnSelect" class="form-select mb-3 rounded-4" disabled required>
+                                <option value="">-- Choose Skill --</option>
+                                {% for l in langs %}
+                                    <option value="{{ l.id }}" data-category="{{ l.category }}" style="display:none;">{{ l.lang_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button class="btn btn-primary w-100 fw-bold rounded-4 py-2">Add to Wishlist</button>
+                        </form>
+                    </div>
+
+                    <div class="glass-card p-4" data-aos="fade-right" data-aos-delay="300">
+                        <h5 class="fw-bold text-success mb-3">⭐ My Expertise</h5>
+                        <p class="small text-muted mb-4">Share your knowledge with others.</p>
+                        
+                        <select class="form-select mb-3 category-filter rounded-4" data-target="teachSelect">
+                            <option value="">Select Category</option>
+                            <option value="Basics">Fundamentals</option>
+                            <option value="Frontend">Frontend Dev</option>
+                            <option value="Backend">Backend Dev</option>
+                            <option value="Python">Python Stack</option>
+                            <option value="Data Science">Data & AI</option>
+                            <option value="Mobile">Mobile Apps</option>
+                        </select>
+
+                        <form action="/add_skill" method="POST">
+                            <select name="lang_id" id="teachSelect" class="form-select mb-3 rounded-4" disabled required>
+                                <option value="">-- Choose Skill --</option>
+                                {% for l in langs %}
+                                    <option value="{{ l.id }}" data-category="{{ l.category }}" style="display:none;">{{ l.lang_name }}</option>
+                                {% endfor %}
+                            </select>
+                            <select name="rating" class="form-select mb-4 rounded-4">
+                                <option value="5.0">Expert (5.0)</option>
+                                <option value="4.0">Advanced (4.0)</option>
+                                <option value="3.0">Intermediate (3.0)</option>
+                            </select>
+                            <button class="btn btn-success w-100 fw-bold rounded-4 py-2">Become a Mentor</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="glass-card p-4 h-100" data-aos="fade-left" data-aos-delay="400">
+                        <h5 class="fw-bold mb-4">Professional Skill Matrix</h5>
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Skill</th>
+                                        <th>Type</th>
+                                        <th class="text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for s in skills %}
+                                    <tr class="skill-row">
+                                        <td><span class="fw-bold">{{ s.lang_name }}</span></td>
+                                        <td>
+                                            {% if s.status > 2.0 %}
+                                                <span class="badge bg-success-subtle text-success px-3 rounded-pill">Mentoring</span>
+                                            {% else %}
+                                                <span class="badge bg-warning-subtle text-warning px-3 rounded-pill">Learning</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="/remove_skill/{{ s.id }}" class="btn btn-sm text-danger btn-link">Remove</a>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr><td colspan="3" class="text-center py-5">No skills added yet.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4 g-4" data-aos="fade-up">
+                <div class="col-lg-12">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">🌍 Market Demand Analytics</h5>
+                            <span class="badge bg-primary rounded-pill">Live Data</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="demandChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+    // Initialize AOS Animations
+    AOS.init({ duration: 800, once: true });
+
+    // Chart.js Configuration
+    const ctx = document.getElementById('demandChart').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, 'rgba(99, 102, 241, 0.4)');
+    gradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
+
+    new Chart(ctx, {
+        type: 'line', // Changed to line for a more professional look
+        data: {
+            labels: {{ labels|tojson }},
+            datasets: [{
+                label: 'Global Demand',
+                data: {{ values|tojson }},
+                borderColor: '#6366f1',
+                borderWidth: 3,
+                backgroundColor: gradient,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: '#6366f1',
+                pointRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { display: false }, beginAtZero: true },
+                x: { grid: { color: '#f1f5f9' } }
+            }
+        }
+    });
+
+    // Mirror Dropdown Filter Logic
+    document.querySelectorAll('.category-filter').forEach(filter => {
+        filter.addEventListener('change', function() {
+            const category = this.value;
+            const targetId = this.getAttribute('data-target');
+            const skillSelect = document.getElementById(targetId);
+            const options = skillSelect.options;
+
+            skillSelect.disabled = (category === "");
+            
+            for (let i = 0; i < options.length; i++) {
+                const opt = options[i];
+                const optCategory = opt.getAttribute('data-category');
+                opt.style.display = (optCategory === category || opt.value === "") ? "block" : "none";
+            }
+            skillSelect.value = "";
+        });
+    });
+</script>
+</body>
+</html>

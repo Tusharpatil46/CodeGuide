@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | CodeGuide</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .settings-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-header-accent {
+            height: 120px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+        }
+
+        .avatar-wrapper {
+            margin-top: -60px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 30px; /* Modern squircle */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid white;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .form-control, .form-select {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 30px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="mb-4" data-aos="fade-right">
+                <a href="/dashboard" class="text-decoration-none text-secondary fw-bold">← Back to Dashboard</a>
+            </div>
+
+            <div class="settings-card" data-aos="fade-up">
+                <div class="profile-header-accent"></div>
+                
+                <form action="/edit_profile" method="POST" class="p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <div class="avatar-wrapper">
+                            <div class="avatar-circle">
+                                {% if user.gender == 'Female' %}👩‍💻{% else %}👨‍💻{% endif %}
+                            </div>
+                        </div>
+                        <h3 class="fw-bold mt-3 mb-1">{{ user.full_name }}</h3>
+                        <p class="text-muted small">Update your professional identity</p>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h5 class="fw-bold mb-4">Core Information</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" name="full_name" class="form-control" value="{{ user.full_name }}" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" name="age" class="form-control" value="{{ user.age }}">
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <label class="form-label">Gender</label>
+                                    <select name="gender" class="form-select">
+                                        <option value="Male" {% if user.gender == 'Male' %}selected{% endif %}>Male</option>
+                                        <option value="Female" {% if user.gender == 'Female' %}selected{% endif %}>Female</option>
+                                        <option value="Other" {% if user.gender == 'Other' %}selected{% endif %}>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Contact Email/Link</label>
+                                <input type="text" name="contact_info" class="form-control" value="{{ user.contact_info }}" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5 class="fw-bold mb-4">Professional Persona</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label">Qualifications (Current Title)</label>
+                                <input type="text" name="qualifications" class="form-control" placeholder="e.g. Senior Backend Dev, CS Student" value="{{ user.qualifications }}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Short Bio</label>
+                                <textarea name="bio" class="form-control" rows="5" placeholder="Tell other programmers what you're passionate about...">{{ user.bio }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-5 opacity-10">
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="small text-muted mb-0">Changes are reflected instantly across the platform.</p>
+                        <button type="submit" class="btn btn-save px-5">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+</script>
+</body>
+</html>

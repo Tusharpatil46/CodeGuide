@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | CodeGuide</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4f46e5;   /* Deep Indigo */
+            --secondary-color: #7c3aed; /* Royal Violet */
+            --dark-bg: #0f172a;
+        }
+
+        body, html {
+            height: 100vh;
+            margin: 0;
+            background-color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .auth-container {
+            background: #fff;
+            width: 850px;
+            max-width: 95vw;
+            height: 550px;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-container {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+            padding: 40px;
+        }
+
+        .register-container {
+            left: 0;
+            width: 50%;
+            opacity: 0;
+            z-index: 1;
+            padding: 20px 40px;
+            overflow: hidden;
+        }
+
+        .auth-container.active .login-container {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        .auth-container.active .register-container {
+            transform: translateX(100%);
+            opacity: 1;
+            z-index: 5;
+        }
+
+        /* Sliding Overlay */
+        .overlay-container {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+            z-index: 100;
+        }
+
+        .auth-container.active .overlay-container {
+            transform: translateX(-100%);
+        }
+
+        .overlay {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            position: relative;
+            left: -100%;
+            height: 100%;
+            width: 200%;
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .auth-container.active .overlay {
+            transform: translateX(50%);
+        }
+
+        .overlay-panel {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            text-align: center;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .overlay-left { transform: translateX(-20%); }
+        .auth-container.active .overlay-left { transform: translateX(0); }
+        .overlay-right { right: 0; transform: translateX(0); }
+        .auth-container.active .overlay-right { transform: translateX(20%); }
+
+        /* Form Elements */
+        input, select, textarea {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 10px 15px;
+            margin: 5px 0;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color) !important;
+            border: none !important;
+            padding: 12px !important;
+            border-radius: 10px !important;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button.ghost {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            border-radius: 20px;
+            padding: 10px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 200;
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <a href="/" class="back-link">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5a.5.5 0 0 1 .5.5z"/>
+        </svg>
+        <span>Back to Home</span>
+    </a>
+
+    <div class="auth-container" id="container">
+        <div class="form-container register-container">
+            <form action="/register" method="POST">
+                <h2 class="fw-bold mb-2">Create Account</h2>
+                <input type="text" name="username" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <div class="row g-2">
+                    <div class="col-7"><input type="text" name="contact" placeholder="Phone"></div>
+                    <div class="col-5"><input type="number" name="age" placeholder="Age"></div>
+                </div>
+
+                <div class="row g-2">
+                    <div class="col-5">
+                        <select name="gender" style="height: 40px;">
+                            <option value="">Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="col-7"><input type="text" name="qualifications" placeholder="Education"></div>
+                </div>
+
+                <textarea name="bio" placeholder="Brief Bio (Expertise)" style="min-height: 50px;"></textarea>
+                <button class="btn btn-primary w-100">Sign Up</button>
+            </form>
+        </div>
+
+        <div class="form-container login-container">
+            <form action="/login" method="POST">
+                <h2 class="fw-bold">Sign In</h2>
+                <p class="text-muted small">Access your mentor dashboard</p>
+                
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" class="text-muted small d-block mb-3">Forgot your password?</a>
+                
+                <button class="btn btn-primary w-100">Sign In</button>
+            </form>
+        </div>
+
+        <div class="overlay-container">
+            <div class="overlay">
+                <div class="overlay-panel overlay-left">
+                    <h1>Welcome Back!</h1>
+                    <p>To keep connected with us please login</p>
+                    <button class="ghost" id="signIn">Sign In</button>
+                </div>
+                <div class="overlay-panel overlay-right">
+                    <h1>Hello, Friend!</h1>
+                    <p>Enter your details and start your journey</p>
+                    <button class="ghost" id="signUp">Register Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true" style="z-index: 9999;">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px; border: none; padding: 20px;">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted">Enter your email and we'll send you a reset link.</p>
+                    <input type="email" id="resetEmailInput" class="form-control" placeholder="name@example.com" style="background: #f1f5f9; border: none; padding: 12px;">
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" id="sendResetBtn" class="btn btn-primary w-100">Send Reset Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Particle Config
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 90, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#4f46e5" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5 },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#4f46e5", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 1.5 }
+            },
+            "interactivity": {
+                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } }
+            },
+            "retina_detect": true
+        });
+
+        // Sliding Animation Logic
+        const signUpButton = document.getElementById('signUp');
+        const signInButton = document.getElementById('signIn');
+        const container = document.getElementById('container');
+
+        signUpButton.addEventListener('click', () => { container.classList.add("active"); });
+        signInButton.addEventListener('click', () => { container.classList.remove("active"); });
+
+        // Forgot Password Modal Logic
+        const sendResetBtn = document.getElementById('sendResetBtn');
+        sendResetBtn.addEventListener('click', () => {
+            const email = document.getElementById('resetEmailInput').value;
+            if (email) {
+                alert("Success! A reset link has been sent to: " + email);
+                const modalElement = document.getElementById('forgotPasswordModal');
+                const modal = bootstrap.Modal.getInstance(modalElement);
+                modal.hide();
+            } else {
+                alert("Please enter an email address.");
+            }
+        });
+    </script>
+</body>
+</html>
